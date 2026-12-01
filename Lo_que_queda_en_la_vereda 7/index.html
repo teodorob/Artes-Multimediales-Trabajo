@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Un hiperrelato audiovisual sobre el descarte y la memoria.">
+<title>Lo que queda en la vereda</title>
+<link rel="stylesheet" href="style.css">
+<script src="relato.js" defer></script>
+</head>
+<body>
+<header><span>Hiperrelato audiovisual</span><button id="sound" type="button" aria-pressed="false">Activar sonido</button></header>
+<main id="story">
+<section id="street" aria-labelledby="title">
+<div class="field">
+<button class="object" data-id="bolsa" aria-describedby="gesture"><video muted loop playsinline preload="none" poster="media/bolsa.jpg" src="media/bolsa.mp4" aria-hidden="true"></video><span>Bolsa ziploc</span></button>
+<button class="object" data-id="paquete" aria-describedby="gesture"><video muted loop playsinline preload="none" poster="media/paquete.jpg" src="media/paquete.mp4" aria-hidden="true"></video><span>Paquete de cigarrillos</span></button>
+<button class="object" data-id="botella" aria-describedby="gesture"><video muted loop playsinline preload="none" poster="media/botella.jpg" src="media/botella.mp4" aria-hidden="true"></video><span>Botella</span></button>
+<button class="object" data-id="papel" aria-describedby="gesture"><video muted loop playsinline preload="none" poster="media/papel.jpg" src="media/papel.mp4" aria-hidden="true"></video><span>Papel</span></button>
+<button class="object" data-id="bolsa" aria-describedby="gesture"><video muted loop playsinline preload="none" poster="media/cuenco.jpg" src="media/cuenco.mp4" aria-hidden="true"></video><span>Cuenco</span></button>
+<button class="object" data-id="paquete" aria-describedby="gesture"><video muted loop playsinline preload="none" poster="media/latas.jpg" src="media/latas.mp4" aria-hidden="true"></video><span>Latas</span></button>
+<button class="object" data-id="botella" aria-describedby="gesture"><video muted loop playsinline preload="none" poster="media/vidrios.jpg" src="media/vidrios.mp4" aria-hidden="true"></video><span>Vidrios</span></button>
+<button class="object" data-id="papel" aria-describedby="gesture"><video muted loop playsinline preload="none" poster="media/colchon.jpg" src="media/colchon.mp4" aria-hidden="true"></video><span>Colchón</span></button>
+</div>
+<div class="intro"><h1 id="title" tabindex="-1">Lo que queda<br>en la <em>vereda.</em></h1><p id="gesture">Dejá el cursor quieto sobre un objeto. En el celular, mantenelo presionado.<span class="keyboard"> Con teclado, enfocá un objeto con Tab.</span></p></div>
+</section>
+<section id="fragment" hidden aria-labelledby="fragment-title">
+<figure><img id="detail" alt=""><a id="mark"></a></figure>
+<div class="reading"><button id="back" type="button">Volver atrás</button><h2 id="fragment-title" class="visually-hidden" tabindex="-1"></h2></div>
+</section>
+<div id="memory-entry" hidden aria-hidden="true">
+<img id="memory-still" alt="">
+<video id="memory-motion" muted loop playsinline preload="none"></video>
+</div>
+</main>
+<noscript>Activá JavaScript para recorrer el relato.</noscript>
+</body>
+</html>
