@@ -1,16 +1,20 @@
 const nodes = {
   bolsa: {
-    title: "Bolsa ziploc", mark: "La marca del doblez", point: ["53%", "60%"], next: "papel"
+    title: "Bolsa ziploc", cue: true, point: ["53%", "60%"]
   },
   paquete: {
-    title: "Paquete de cigarrillos", mark: "La esquina mojada", point: ["49%", "63%"], next: "botella"
+    title: "Paquete de cigarrillos", cue: true, point: ["49%", "63%"]
   },
   botella: {
-    title: "Botella", mark: "El borde de la etiqueta", point: ["58%", "63%"], next: "bolsa"
+    title: "Botella", cue: true, point: ["58%", "63%"]
   },
   papel: {
-    title: "Papel", mark: "El pliegue hundido", point: ["45%", "48%"], next: "paquete"
-  }
+    title: "Papel", cue: true, point: ["45%", "48%"]
+  },
+  cuenco: { title: "Cuenco", point: ["42%", "66%"] },
+  latas: { title: "Latas", point: ["46%", "51%"] },
+  vidrios: { title: "Vidrios", point: ["55%", "62%"] },
+  colchon: { title: "Colchón", point: ["32%", "57%"] }
 };
 
 const street = document.querySelector("#street");
@@ -48,7 +52,8 @@ function clearMemoryEntry() {
 
 function openMemory(id) {
   const depth = (history.state?.veredaDepth ?? 0) + 1;
-  history.pushState({veredaDepth: depth}, "", "#" + id);
+  const remaining = (history.state?.remaining ?? Object.keys(nodes)).filter(key => key !== id);
+  history.pushState({veredaDepth: depth, remaining}, "", "#" + id);
   render();
 }
 
@@ -156,6 +161,7 @@ document.addEventListener("keydown", event => {
 function playCue() {
   if (cue) cue.pause();
   if (!enabled || !current) return;
+  if (!nodes[current].cue) return;
   cue = new Audio(media(current + ".mp3"));
   play(cue);
 }
@@ -198,9 +204,14 @@ function render() {
   image.src = media(id + ".jpg");
   image.alt = node.title + " en la vereda";
   const mark = document.querySelector("#mark");
-  mark.href = "#" + node.next;
-  mark.setAttribute("aria-label", node.mark + " · " + nodes[node.next].title);
-  mark.title = node.mark;
+  const state = history.state;
+  const remaining = state?.remaining ?? Object.keys(nodes).filter(key => key !== id);
+  const candidates = remaining.length ? remaining : Object.keys(nodes).filter(key => key !== id);
+  const next = state?.next ?? candidates[Math.floor(Math.random() * candidates.length)];
+  history.replaceState({...state, remaining: candidates, next}, "");
+  mark.href = "#" + next;
+  mark.setAttribute("aria-label", "Continuar a " + nodes[next].title);
+  mark.title = "Continuar el recorrido";
   mark.textContent = "·";
   mark.style.setProperty("--x", node.point[0]);
   mark.style.setProperty("--y", node.point[1]);
